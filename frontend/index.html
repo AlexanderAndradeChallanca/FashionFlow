@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FashionFlow - Gestión de Inventario</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <div id="toast-container"></div>
+
+  <header class="header">
+    <div class="header-content">
+      <div class="logo">
+        <i class="fas fa-tshirt"></i>
+        <h1>FashionFlow</h1>
+      </div>
+      <p class="subtitle">Sistema de Gestión de Inventario</p>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <div class="stats-grid">
+      <div class="stat-card stat-purple">
+        <div class="stat-icon"><i class="fas fa-box"></i></div>
+        <div class="stat-info">
+          <span class="stat-number" id="total-productos">0</span>
+          <span class="stat-label">Total Productos</span>
+        </div>
+      </div>
+      <div class="stat-card stat-lavender">
+        <div class="stat-icon"><i class="fas fa-exclamation-triangle"></i></div>
+        <div class="stat-info">
+          <span class="stat-number" id="stock-bajo">0</span>
+          <span class="stat-label">Alertas Stock Bajo</span>
+        </div>
+      </div>
+      <div class="stat-card stat-light-purple">
+        <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+        <div class="stat-info">
+          <span class="stat-number" id="ganancias">$0</span>
+          <span class="stat-label">Ganancias Potenciales</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <button class="btn btn-primary" id="btn-nuevo">
+        <i class="fas fa-plus"></i> Nuevo Producto
+      </button>
+      <div class="toolbar-search">
+        <i class="fas fa-search"></i>
+        <input type="text" id="search-input" placeholder="Buscar productos...">
+      </div>
+    </div>
+
+    <div class="layout-grid">
+      <div class="catalogo-section">
+        <div class="section-header">
+          <h2><i class="fas fa-tshirt"></i> Catálogo de Productos</h2>
+        </div>
+        <div class="productos-grid" id="productos-container">
+          <div class="loading">Cargando productos...</div>
+        </div>
+      </div>
+
+      <aside class="ia-section">
+        <div class="ia-header">
+          <i class="fas fa-robot"></i>
+          <h2>Asistente IA</h2>
+        </div>
+        <div class="ia-messages" id="ia-messages">
+          <div class="ia-message ia-bot">
+            <div class="ia-avatar"><i class="fas fa-robot"></i></div>
+            <div class="ia-bubble">
+              <p>¡Hola! Soy el Agente Residente de FashionFlow. Pregúntame sobre inventario, ventas o estrategias comerciales.</p>
+            </div>
+          </div>
+        </div>
+        <div class="ia-input-area">
+          <input type="text" id="ia-input" placeholder="Ej: ¿Qué productos tienen stock bajo?">
+          <button id="ia-send"><i class="fas fa-paper-plane"></i></button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Nuevo Producto</h3>
+        <button class="modal-close" id="modal-close"><i class="fas fa-times"></i></button>
+      </div>
+      <form id="producto-form">
+        <input type="hidden" id="producto-id">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="codigo">Código *</label>
+            <input type="text" id="codigo" required placeholder="Ej: CAS-001">
+          </div>
+          <div class="form-group">
+            <label for="nombre">Nombre *</label>
+            <input type="text" id="nombre" required placeholder="Nombre del producto">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="categoria">Categoría *</label>
+            <select id="categoria" required>
+              <option value="">Seleccionar...</option>
+              <option value="Casacas">Casacas</option>
+              <option value="Polos">Polos</option>
+              <option value="Shorts">Shorts</option>
+              <option value="Pantalones">Pantalones</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="talla">Talla *</label>
+            <input type="text" id="talla" required placeholder="Ej: M, L, XL, 32">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="stockActual">Stock Actual *</label>
+            <input type="number" id="stockActual" required min="0" placeholder="0">
+          </div>
+          <div class="form-group">
+            <label for="stockMinimo">Stock Mínimo *</label>
+            <input type="number" id="stockMinimo" required min="0" placeholder="5">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="precioCompra">Precio Compra ($) *</label>
+            <input type="number" id="precioCompra" required min="0" step="0.01" placeholder="0.00">
+          </div>
+          <div class="form-group">
+            <label for="precioVenta">Precio Venta ($) *</label>
+            <input type="number" id="precioVenta" required min="0" step="0.01" placeholder="0.00">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="urlImagen">URL de Imagen <span class="opcional">(opcional)</span></label>
+          <input type="url" id="urlImagen" placeholder="https://ejemplo.com/imagen.jpg">
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="btn-cancelar">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="btn-guardar">
+            <i class="fas fa-save"></i> Guardar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
